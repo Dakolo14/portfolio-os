@@ -9,6 +9,10 @@ import { playClick } from "../lib/sounds";
 // ============================================================
 
 const DRAG_THRESHOLD = 5;
+
+// Let long camelCase names wrap between words ("worldwide" / "ADHD")
+// instead of mid-word.
+const wrapName = (name) => name.replace(/([a-z])([A-Z])/g, "$1\u200B$2");
 const POSITIONS_KEY = "koladeOS_iconPositions";
 
 function loadPositions() {
@@ -133,7 +137,7 @@ export default function DesktopIcon({ folder, selected, onSelect, isMobile }) {
           fileCount={folder.files.length}
           className="desktop-icon__img"
         />
-        <span className="desktop-icon__label">{folder.name}</span>
+        <span className="desktop-icon__label">{wrapName(folder.name)}</span>
       </div>
     );
   }
@@ -162,7 +166,7 @@ export default function DesktopIcon({ folder, selected, onSelect, isMobile }) {
           fileCount={folder.files.length}
           className="desktop-icon__img"
         />
-        <span className="desktop-icon__label">{folder.name}</span>
+        <span className="desktop-icon__label">{wrapName(folder.name)}</span>
       </div>
     </Draggable>
   );

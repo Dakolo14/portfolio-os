@@ -151,7 +151,7 @@ input {
   text-align: center;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
   font-weight: 500;
-  word-wrap: break-word;
+  overflow-wrap: normal;
   max-width: 100%;
   transition: font-size 0.2s;
 }
@@ -1615,7 +1615,7 @@ input {
 
 @container (max-width: 560px) {
   .about__hero { height: 74cqw; min-height: 0; }
-  .about__tile { font-size: 7.2cqw; }
+  .about__tile { font-size: 6.4cqw; }
   .about__hang--row0 .about__string { height: 9cqw; }
   .about__hang--row1 .about__string { height: 27cqw; }
   .about__intro { bottom: 5cqw; }
@@ -1909,6 +1909,12 @@ input {
 /* The write-up repeats its title as the first heading; the header already shows it */
 .file-window__body > h2:first-child {
   display: none;
+}
+
+.file-window__body > h2:first-child + h3 {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
 }
 
 .file-window__body h2,
