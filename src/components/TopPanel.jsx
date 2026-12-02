@@ -69,7 +69,7 @@ export default function TopPanel() {
   const openAbout = () => {
     playClick();
     setMenuOpen(false);
-    openWindow({ id: "about", kind: "about", title: "About Me", w: 780, h: 620 });
+    openWindow({ id: "about", kind: "about", title: "About", w: 780, h: 620 });
   };
 
   const openFolder = (folder) => {
@@ -89,7 +89,8 @@ export default function TopPanel() {
     <div className="top-panel">
       {/* Left side — wordmark + nav */}
       <div className="top-panel__left">
-        <button className="top-panel__brand" onClick={goHome}>
+        <button className="top-panel__brand" onClick={goHome} aria-label="Kolade, go to desktop">
+          <img src="/favicon-32x32.png" alt="" width="16" height="16" />
           kolade<span>.</span>
         </button>
         <nav className="top-panel__nav">

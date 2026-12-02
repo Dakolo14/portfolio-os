@@ -99,9 +99,13 @@ export default function BootScreen({ onComplete }) {
           <div className="boot-screen__time">{timeStr}</div>
           <div className="boot-screen__date">{dateStr}</div>
           <div className="boot-screen__avatar">
-            <div className="boot-screen__avatar-circle">
-              {owner.name.charAt(0).toUpperCase()}
-            </div>
+            <img
+              className="boot-screen__avatar-circle"
+              src="/android-chrome-192x192.png"
+              alt=""
+              width="80"
+              height="80"
+            />
           </div>
           <div className="boot-screen__username">{owner.name}</div>
           <div className="boot-screen__hint">

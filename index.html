@@ -4,50 +4,81 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
-    <title>KoladeOS | Kolade's portfolio</title>
+    <title>Kolade | Security Researcher, Pianist &amp; Creative Director</title>
     <meta
       name="description"
-      content="Kolade's portfolio, built as a Linux desktop. Security researcher, pianist, creative director, and builder of worldwideADHD."
+      content="Kolade is a security researcher, pianist and creative director behind the streetwear brand worldwideADHD. Explore the portfolio as a desktop: bug bounty work, lookbooks, music and films."
     />
     <meta name="author" content="Kolade" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://www.olukolade.com/" />
     <meta name="theme-color" content="#0d0d12" />
     <meta name="color-scheme" content="dark" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- Icons: KD logo -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    <meta name="apple-mobile-web-app-title" content="Kolade" />
 
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="KoladeOS" />
+    <meta property="og:site_name" content="Kolade" />
+    <meta property="og:locale" content="en_GB" />
     <meta property="og:url" content="https://www.olukolade.com/" />
-    <meta property="og:title" content="KoladeOS | Kolade's portfolio" />
+    <meta property="og:title" content="Kolade | Security Researcher, Pianist &amp; Creative Director" />
     <meta
       property="og:description"
-      content="Security researcher, pianist, creative director, and builder of worldwideADHD. Explore it like a Linux desktop."
+      content="Security researcher, pianist and creative director behind worldwideADHD. A portfolio you explore like a desktop."
     />
     <meta property="og:image" content="https://www.olukolade.com/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="KoladeOS, a portfolio that looks like a Linux desktop" />
+    <meta property="og:image:alt" content="Kolade's KD logo over a brutalist concrete facade, with hanging words reading I break things, then make, and the name Kolade" />
 
+    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="KoladeOS | Kolade's portfolio" />
+    <meta name="twitter:title" content="Kolade | Security Researcher, Pianist &amp; Creative Director" />
     <meta
       name="twitter:description"
-      content="Security researcher, pianist, creative director, and builder of worldwideADHD."
+      content="Security researcher, pianist and creative director behind worldwideADHD. A portfolio you explore like a desktop."
     />
     <meta name="twitter:image" content="https://www.olukolade.com/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Kolade's KD logo over a brutalist concrete facade" />
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Kolade",
-        "url": "https://www.olukolade.com/",
-        "image": "https://www.olukolade.com/icon-512.png",
-        "description": "Security researcher, pianist, creative director, and builder of worldwideADHD."
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://www.olukolade.com/#website",
+            "url": "https://www.olukolade.com/",
+            "name": "Kolade",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://www.olukolade.com/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://www.olukolade.com/#person",
+            "name": "Kolade",
+            "url": "https://www.olukolade.com/",
+            "image": "https://www.olukolade.com/android-chrome-512x512.png",
+            "jobTitle": ["Security Researcher", "Pianist", "Creative Director"],
+            "description": "Security researcher, pianist and creative director behind the streetwear brand worldwideADHD.",
+            "knowsAbout": ["Web application security", "Bug bounty", "Penetration testing", "Piano", "Creative direction", "Streetwear", "Film"],
+            "hasCredential": [
+              { "@type": "EducationalOccupationalCredential", "name": "CompTIA Security+" },
+              { "@type": "EducationalOccupationalCredential", "name": "CompTIA CySA+" },
+              { "@type": "EducationalOccupationalCredential", "name": "EC-Council Certified Ethical Hacker (CEH)" },
+              { "@type": "EducationalOccupationalCredential", "name": "ISC2 Certified in Cybersecurity (CC)" }
+            ]
+          }
+        ]
       }
     </script>
 
@@ -61,10 +92,18 @@
   <body>
     <div id="root"></div>
     <noscript>
-      <main style="font-family: sans-serif; color: #eee; background: #0d0d12; padding: 2rem; min-height: 100vh">
-        <h1>KoladeOS | Kolade's portfolio</h1>
-        <p>Security researcher, pianist, creative director, and builder of worldwideADHD.</p>
-        <p>This portfolio is an interactive desktop. Please enable JavaScript to explore it.</p>
+      <main style="font-family: system-ui, sans-serif; color: #f2efe8; background: #121212; padding: 2rem; min-height: 100vh; line-height: 1.6">
+        <h1>Kolade</h1>
+        <p>Security researcher, pianist and creative director behind the streetwear brand worldwideADHD. I like breaking things to see how they work, then making things with what I learn.</p>
+        <h2>worldwideADHD</h2>
+        <p>Streetwear about attention: where it goes, how we lose it, and what happens when we lock in. Includes the KaleidoESSENCE pt.1 lookbook.</p>
+        <h2>Bug Bounty</h2>
+        <p>Security research and certifications: CompTIA Security+, CompTIA CySA+, EC-Council CEH and ISC2 CC.</p>
+        <h2>Piano and Films</h2>
+        <p>Performances, recordings and films, coming soon.</p>
+        <h2>Contact</h2>
+        <p>Email <a href="mailto:hello@kolade.dev" style="color: #c084fc">hello@kolade.dev</a>. Open to security work, brand collaborations, music and speaking.</p>
+        <p>This portfolio is an interactive desktop. Turn on JavaScript to explore it.</p>
       </main>
     </noscript>
     <script type="module" src="/src/main.jsx"></script>

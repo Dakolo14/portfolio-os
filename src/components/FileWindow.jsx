@@ -7,7 +7,17 @@
 import { getYouTubeId, youTubeEmbedUrl, isMediaSrcVideo } from "../lib/media";
 
 const escapeAttr = (s) =>
-  String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+
+// Only web, mail and on-site links. Anything else (javascript:, data:…) becomes "#".
+const safeUrl = (url) => {
+  const u = String(url).trim();
+  return /^(https?:\/\/|mailto:|\/(?!\/)|#)/i.test(u) ? u : "#";
+};
 
 function renderMedia(caption, src) {
   const cap = caption ? `<figcaption>${escapeAttr(caption)}</figcaption>` : "";
@@ -16,9 +26,9 @@ function renderMedia(caption, src) {
     return `<figure class="file-window__media file-window__media--video"><div class="file-window__embed"><iframe src="${youTubeEmbedUrl(ytId)}" title="${escapeAttr(caption || "Video")}" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>${cap}</figure>`;
   }
   if (isMediaSrcVideo(src)) {
-    return `<figure class="file-window__media"><video src="${escapeAttr(src)}" controls playsinline preload="metadata"></video>${cap}</figure>`;
+    return `<figure class="file-window__media"><video src="${escapeAttr(safeUrl(src))}" controls playsinline preload="metadata"></video>${cap}</figure>`;
   }
-  return `<figure class="file-window__media"><img src="${escapeAttr(src)}" alt="${escapeAttr(caption)}" loading="lazy" />${cap}</figure>`;
+  return `<figure class="file-window__media"><img src="${escapeAttr(safeUrl(src))}" alt="${escapeAttr(caption)}" loading="lazy" />${cap}</figure>`;
 }
 
 function renderBody(body) {
@@ -39,6 +49,8 @@ function renderBody(body) {
   };
 
   const processInline = (text) => {
+    // Escape HTML first so write-up text can never inject markup
+    text = escapeAttr(text);
     // Bold: **text**
     text = text.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
     // Italic: *text*
@@ -46,7 +58,10 @@ function renderBody(body) {
     // Links: [text](url)
     text = text.replace(
       /\[([^\]]+)\]\(([^)]+)\)/g,
-      '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>'
+      (_m, label, url) =>
+        `<a href="${safeUrl(url.replace(/&amp;/g, "&"))
+          .replace(/&/g, "&amp;")
+          .replace(/"/g, "&quot;")}" target="_blank" rel="noopener noreferrer">${label}</a>`
     );
     // Inline code: `code`
     text = text.replace(/`([^`]+)`/g, "<code>$1</code>");
@@ -172,7 +187,7 @@ export default function FileWindow({ file }) {
           <ul>
             {file.links.map((link, idx) => (
               <li key={idx}>
-                <a href={link.url} target="_blank" rel="noopener noreferrer">
+                <a href={safeUrl(link.url)} target="_blank" rel="noopener noreferrer">
                   {link.label || link.url}
                 </a>
               </li>

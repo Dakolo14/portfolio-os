@@ -152,7 +152,7 @@ export default function ContextMenu({ position, onClose }) {
       <button
         className="context-menu__item"
         onClick={() => {
-          openWindow({ id: "about", kind: "about", title: "About Me", w: 780, h: 620 });
+          openWindow({ id: "about", kind: "about", title: "About", w: 780, h: 620 });
           onClose();
         }}
       >

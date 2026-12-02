@@ -1,14 +1,17 @@
 {
-  "name": "KoladeOS",
-  "short_name": "KoladeOS",
-  "description": "Kolade's portfolio, built as a Linux desktop.",
+  "name": "Kolade | Security Researcher, Pianist & Creative Director",
+  "short_name": "Kolade",
+  "description": "Kolade's portfolio, built as a desktop you can explore.",
+  "id": "/",
   "start_url": "/",
+  "scope": "/",
+  "lang": "en",
   "display": "standalone",
   "background_color": "#0d0d12",
   "theme_color": "#0d0d12",
   "icons": [
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/maskable-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

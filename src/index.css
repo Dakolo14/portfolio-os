@@ -193,6 +193,9 @@ input {
 }
 
 .top-panel__brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
   background: none;
   border: none;
   padding: 0;
@@ -201,6 +204,11 @@ input {
   font-size: 0.875rem;
   letter-spacing: -0.04em;
   cursor: pointer;
+}
+
+.top-panel__brand img {
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2);
 }
 
 .top-panel__brand span {
@@ -1059,16 +1067,12 @@ input {
 }
 
 .boot-screen__avatar-circle {
+  display: block;
   width: 80px;
   height: 80px;
+  margin: 0 auto;
   border-radius: 50%;
-  background: #6366f1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2rem;
-  font-weight: 400;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18), 0 8px 24px rgba(0, 0, 0, 0.5);
 }
 
 .boot-screen__username {
