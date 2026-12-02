@@ -152,20 +152,12 @@ export default function ContextMenu({ position, onClose }) {
       <button
         className="context-menu__item"
         onClick={() => {
-          openWindow({
-            id: "file-resume",
-            kind: "file",
-            folderId: "contact",
-            fileId: "resume",
-            title: "About KoladeOS",
-            w: 500,
-            h: 400,
-          });
+          openWindow({ id: "about", kind: "about", title: "About Me", w: 780, h: 620 });
           onClose();
         }}
       >
         <span className="context-menu__icon">ℹ</span>
-        <span>About KoladeOS</span>
+        <span>About Me</span>
       </button>
     </div>
   );

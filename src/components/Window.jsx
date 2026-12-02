@@ -7,6 +7,7 @@ import FileWindow from "./FileWindow";
 import Terminal from "./Terminal";
 import ImageViewer from "./ImageViewer";
 import VideoPlayer from "./VideoPlayer";
+import AboutWindow from "./AboutWindow";
 
 // ============================================================
 // Window — Generic window chrome with react-rnd
@@ -110,6 +111,9 @@ export default function Window({ win, isMobile }) {
       const folder = desktop.find((f) => f.id === win.folderId);
       const file = folder?.files.find((f) => f.id === win.fileId);
       return <VideoPlayer file={file} />;
+    }
+    if (win.kind === "about") {
+      return <AboutWindow />;
     }
     if (win.kind === "terminal") {
       return <Terminal />;

@@ -1,17 +1,37 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useWindows } from "../state/windowManager";
 import { useTheme } from "../state/themeManager";
+import { desktop } from "../data/fileSystem";
+import FolderIcon from "./FolderIcon";
+import { playClick } from "../lib/sounds";
 
 // ============================================================
 // TopPanel — GNOME-style top bar
-// Left: Home, About Me, Portfolio nav items
+// Left: wordmark, Home / About / Portfolio (folder dropdown)
 // Right: Social links + Sound toggle + Clock
 // ============================================================
 
 export default function TopPanel() {
   const [time, setTime] = useState(new Date());
-  const { openWindow } = useWindows();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef(null);
+  const { windows, openWindow, minimizeWindow, focusedId } = useWindows();
   const { soundEnabled, toggleSound } = useTheme();
+
+  // Close the Portfolio menu on outside click / Escape
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onDown = (e) => {
+      if (!menuRef.current?.contains(e.target)) setMenuOpen(false);
+    };
+    const onKey = (e) => e.key === "Escape" && setMenuOpen(false);
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     const timer = setInterval(() => setTime(new Date()), 1000);
@@ -29,59 +49,102 @@ export default function TopPanel() {
     day: "numeric",
   });
 
-  const handleNavClick = (action) => {
-    if (action === "home") {
-      // Do nothing special — just deselect (handled by desktop click)
-    } else if (action === "about") {
-      openWindow({
-        id: "file-resume",
-        kind: "file",
-        folderId: "contact",
-        fileId: "resume",
-        title: "About Me",
-        w: 600,
-        h: 500,
-      });
-    } else if (action === "portfolio") {
-      openWindow({
-        id: "folder-worldwideADHD",
-        kind: "folder",
-        folderId: "worldwideADHD",
-        title: "worldwideADHD",
-        w: 550,
-        h: 400,
-      });
-    }
+  const visible = windows.filter((w) => !w.minimized);
+  const focused = visible.find((w) => w.id === focusedId);
+  const active =
+    menuOpen || focused?.kind === "folder"
+      ? "portfolio"
+      : focused?.id === "about"
+        ? "about"
+        : visible.length === 0
+          ? "home"
+          : null;
+
+  const goHome = () => {
+    playClick();
+    setMenuOpen(false);
+    visible.forEach((w) => minimizeWindow(w.id));
+  };
+
+  const openAbout = () => {
+    playClick();
+    setMenuOpen(false);
+    openWindow({ id: "about", kind: "about", title: "About Me", w: 780, h: 620 });
+  };
+
+  const openFolder = (folder) => {
+    playClick();
+    setMenuOpen(false);
+    openWindow({
+      id: `folder-${folder.id}`,
+      kind: "folder",
+      folderId: folder.id,
+      title: folder.name,
+      w: 640,
+      h: 520,
+    });
   };
 
   return (
     <div className="top-panel">
-      {/* Left side — nav items */}
+      {/* Left side — wordmark + nav */}
       <div className="top-panel__left">
-        <button
-          className="top-panel__nav-item"
-          onClick={() => handleNavClick("home")}
-        >
-          Home
+        <button className="top-panel__brand" onClick={goHome}>
+          kolade<span>.</span>
         </button>
-        <button
-          className="top-panel__nav-item"
-          onClick={() => handleNavClick("about")}
-        >
-          About Me
-        </button>
-        <button
-          className="top-panel__nav-item"
-          onClick={() => handleNavClick("portfolio")}
-        >
-          Portfolio
-        </button>
+        <nav className="top-panel__nav">
+          <button
+            className={`top-panel__nav-item ${active === "home" ? "is-active" : ""}`}
+            onClick={goHome}
+          >
+            Home
+          </button>
+          <button
+            className={`top-panel__nav-item ${active === "about" ? "is-active" : ""}`}
+            onClick={openAbout}
+          >
+            About
+          </button>
+          <div className="top-panel__menu-wrap" ref={menuRef}>
+            <button
+              className={`top-panel__nav-item ${active === "portfolio" ? "is-active" : ""}`}
+              onClick={() => {
+                playClick();
+                setMenuOpen((o) => !o);
+              }}
+              aria-haspopup="menu"
+              aria-expanded={menuOpen}
+            >
+              Portfolio
+              <svg className="top-panel__chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+            {menuOpen && (
+              <div className="top-panel__menu" role="menu">
+                {desktop.map((folder, i) => (
+                  <button
+                    key={folder.id}
+                    role="menuitem"
+                    className="top-panel__menu-item"
+                    style={{ animationDelay: `${i * 30}ms` }}
+                    onClick={() => openFolder(folder)}
+                  >
+                    <FolderIcon id={folder.id} fileCount={folder.files.length} size={30} />
+                    <span className="top-panel__menu-name">{folder.name}</span>
+                    <span className="top-panel__menu-count">
+                      {folder.files.length || "Soon"}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        </nav>
       </div>
 
       {/* Center — date and time */}
       <div className="top-panel__center">
         <span>{formattedDate}</span>
-        <span style={{ marginLeft: "8px" }}>{formattedTime}</span>
+        <span>{formattedTime}</span>
       </div>
 
       {/* Right side — socials + sound toggle */}

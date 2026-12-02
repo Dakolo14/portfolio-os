@@ -1,6 +1,6 @@
 import { useState, useRef, useCallback } from "react";
 import Draggable from "react-draggable";
-import { getFolderIcon } from "../lib/getFolderIcon";
+import FolderIcon from "./FolderIcon";
 import { useWindows } from "../state/windowManager";
 import { playClick } from "../lib/sounds";
 
@@ -76,8 +76,8 @@ export default function DesktopIcon({ folder, selected, onSelect, isMobile }) {
           kind: "folder",
           folderId: folder.id,
           title: folder.name,
-          w: 550,
-          h: 400,
+          w: 640,
+          h: 520,
         });
       }
     },
@@ -93,8 +93,8 @@ export default function DesktopIcon({ folder, selected, onSelect, isMobile }) {
         kind: "folder",
         folderId: folder.id,
         title: folder.name,
-        w: 550,
-        h: 400,
+        w: 640,
+        h: 520,
       });
     },
     [dragged, folder, openWindow, isMobile]
@@ -110,14 +110,12 @@ export default function DesktopIcon({ folder, selected, onSelect, isMobile }) {
         kind: "folder",
         folderId: folder.id,
         title: folder.name,
-        w: 550,
-        h: 400,
+        w: 640,
+        h: 520,
       });
     },
     [folder, onSelect, openWindow]
   );
-
-  const icon = getFolderIcon(folder.files.length);
 
   // On mobile, don't use Draggable
   if (isMobile) {
@@ -130,11 +128,10 @@ export default function DesktopIcon({ folder, selected, onSelect, isMobile }) {
         aria-label={`Open ${folder.name} folder`}
         onKeyDown={handleKeyDown}
       >
-        <img
-          src={icon}
-          alt=""
+        <FolderIcon
+          id={folder.id}
+          fileCount={folder.files.length}
           className="desktop-icon__img"
-          draggable={false}
         />
         <span className="desktop-icon__label">{folder.name}</span>
       </div>
@@ -160,11 +157,10 @@ export default function DesktopIcon({ folder, selected, onSelect, isMobile }) {
         aria-label={`Open ${folder.name} folder`}
         onKeyDown={handleKeyDown}
       >
-        <img
-          src={icon}
-          alt=""
+        <FolderIcon
+          id={folder.id}
+          fileCount={folder.files.length}
           className="desktop-icon__img"
-          draggable={false}
         />
         <span className="desktop-icon__label">{folder.name}</span>
       </div>

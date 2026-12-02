@@ -200,7 +200,7 @@ export const desktop = [
     id: "piano",
     name: "Piano",
     files: [
-      // Empty folder — demonstrates the emptyfolder.png icon state
+      // Empty for now
       // Add performances, compositions, and recordings here:
       //
       // Example:
@@ -280,12 +280,6 @@ I do a lot of different things, but mostly I'm a security researcher and a creat
 - Classical and contemporary piano
 - Photography`,
       },
-    ],
-  },
-  {
-    id: "other-talents",
-    name: "Other Talents",
-    files: [
       {
         id: "photography",
         name: "Photography.txt",
@@ -313,6 +307,19 @@ Some prints are available if you ask. Reach out through the Contact folder.`,
       },
     ],
   },
+  {
+    id: "films",
+    name: "Films",
+    files: [
+      // Add films here. Example:
+      // {
+      //   id: "short-film",
+      //   name: "Short Film.mp4",
+      //   title: "Short Film",
+      //   src: "https://www.youtube.com/watch?v=...",
+      // },
+    ],
+  },
 ];
 
 // Owner info used in the top panel, boot screen, and terminal
@@ -322,4 +329,36 @@ export const owner = {
   hostname: "portfolio",
   bio: "Security researcher, pianist, creative director, and builder of worldwideADHD.",
   email: "hello@kolade.dev",
+};
+
+// About window. Built from the Resume and bio above.
+// `headline` words hang from the top of the window, in order.
+export const about = {
+  headline: ["I", "break", "things.", "Then", "I", "make", "things."],
+  intro:
+    "I like breaking things to see how they work, then making things with what I learn.",
+  roles: ["Security researcher", "Pianist", "Creative director", "Builder of worldwideADHD"],
+  skills: [
+    {
+      title: "Security",
+      folderId: "bug-bounty",
+      items: [
+        "Web app pen testing",
+        "Bug bounties",
+        "OWASP Top 10",
+        "Burp Suite",
+        "Vulnerability research",
+      ],
+    },
+    {
+      title: "Development",
+      folderId: "contact",
+      items: ["React", "Next.js", "Node.js", "Python", "API design"],
+    },
+    {
+      title: "Creative",
+      folderId: "worldwideADHD",
+      items: ["Creative direction", "Brand strategy", "Piano", "Photography", "Film"],
+    },
+  ],
 };
